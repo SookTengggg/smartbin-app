@@ -1,5 +1,5 @@
 import { CategoryDonut, ReasonBars, TrendBars } from '../components/charts'
-import { CO2_PER_KG, categoryName, kg, rm } from '../lib/format'
+import { CO2_PER_KG, categoryName, kg, rm, visibleReasonRows } from '../lib/format'
 import { isHour, slotLong, slotShort, slotWord } from './slots'
 
 export function Header({ title, subtitle }) {
@@ -81,7 +81,7 @@ export function CostReport({ data, names, idPrefix = 'r' }) {
               {!meta.reasonSet && (
                 <figure className="m-0">
                   <figcaption className="mb-2 text-[11px] font-semibold">Why food was thrown away (number of disposals)</figcaption>
-                  <ReasonBars rows={data.reasonRows} compact />
+                  <ReasonBars rows={visibleReasonRows(data.reasonRows)} compact />
                 </figure>
               )}
             </div>

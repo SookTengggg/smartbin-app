@@ -5,6 +5,14 @@ export const STATIONS = ['Main Kitchen']
 // Must match the reason strings the backend groups by (routers/analytics.py).
 export const REASONS = ['Plate waste', 'Over-preparation', 'Expiration or spoilage', 'Prep trimmings', 'Others']
 
+// Plate waste is out of scope for now, so it is hidden from every reason the user can choose.
+// The backend and the reason logic still support it: records already saved as Plate waste are still
+// counted, and its row only appears in charts when such records exist. Empty this list to show it again.
+export const HIDDEN_REASONS = ['Plate waste']
+export const SELECTABLE_REASONS = REASONS.filter((r) => !HIDDEN_REASONS.includes(r))
+// Hides a hidden reason's row from a chart or table unless records were saved with it.
+export const visibleReasonRows = (rows) => rows.filter((r) => !HIDDEN_REASONS.includes(r.reason) || r.count > 0)
+
 // Records saved outside this app (for example from the API docs page) may spell a reason differently:
 // "Plate Waste", "Expiration/Spoilage", "Prep Trimmings". This maps any spelling to one of the five
 // reasons above, so every disposal is counted under a reason. Anything unknown counts as "Others".

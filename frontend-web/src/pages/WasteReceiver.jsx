@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CircleCheck, ImageOff, RotateCcw, Upload } from 'lucide-react'
 import { api } from '../api'
-import { REASONS, categoryName } from '../lib/format'
+import { SELECTABLE_REASONS, categoryName } from '../lib/format'
 import Evidence from '../components/Evidence'
 import { Empty, ErrorBox, Modal, PendingNote } from '../components/ui'
 
@@ -139,7 +139,7 @@ export default function WasteReceiver({ names }) {
           Waste reason
           <select className="field" value={reason} onChange={(e) => setReason(e.target.value)}>
             <option value="">Choose a reason</option>
-            {REASONS.map((r) => (
+            {SELECTABLE_REASONS.map((r) => (
               <option key={r}>{r}</option>
             ))}
           </select>
