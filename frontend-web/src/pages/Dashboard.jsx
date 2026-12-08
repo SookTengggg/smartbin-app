@@ -5,7 +5,7 @@ import FilterBar from '../components/FilterBar'
 import { CategoryDonut, ReasonList, TrendBars } from '../components/charts'
 import { trendSeries } from '../lib/chartData'
 import { Empty, ErrorBox, PendingNote, Spinner } from '../components/ui'
-import { REASONS, daysInRange, kg, mergeReasons, previousLabel } from '../lib/format'
+import { SELECTABLE_REASONS, daysInRange, kg, mergeReasons, previousLabel, visibleReasonRows } from '../lib/format'
 import ReportModal from '../reports/ReportModal'
 import { ESG_CONFIG, SHOW_ESG_REPORT } from '../lib/esgConfig'
 
@@ -107,7 +107,7 @@ export default function Dashboard({ filter, setFilter, names }) {
             <section className="panel">
               <h2 className="mb-1 text-[16px]">Why food was thrown away</h2>
               <p className="hint mb-3">Number of disposals for each reason. Select a reason to see which foods were thrown away.</p>
-              {hasData ? <ReasonList rows={reasons} names={names} /> : <Empty title="No data yet" />}
+              {hasData ? <ReasonList rows={visibleReasonRows(reasons)} names={names} /> : <Empty title="No data yet" />}
             </section>
           </div>
 
@@ -118,7 +118,7 @@ export default function Dashboard({ filter, setFilter, names }) {
                 Waste reason
                 <select className="field w-56" value={reason} onChange={(e) => setReason(e.target.value)}>
                   <option value="">All reasons</option>
-                  {REASONS.map((r) => (
+                  {SELECTABLE_REASONS.map((r) => (
                     <option key={r}>{r}</option>
                   ))}
                 </select>
